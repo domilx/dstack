@@ -34,6 +34,11 @@ class WorkerReservations(unittest.TestCase):
         self.assertNotEqual(other.returncode, 0)
         self.assertEqual(len(json.loads(self.cli("list").stdout)), 2)
 
+    def test_same_issue_with_different_url_spelling(self):
+        self.assertEqual(self.reserve(1).returncode, 0)
+        again = self.cli("reserve", "sample", "https://github.com/Example/Demo/issues/1/", "fix-1")
+        self.assertNotEqual(again.returncode, 0)
+
     def test_restart_replay_and_stale_release(self):
         token = self.reserve(1).stdout.strip()
         for _ in range(2):

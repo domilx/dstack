@@ -9,6 +9,7 @@ From this checkout on the T3 host, install the skill for the providers you use. 
 ```sh
 mkdir -p ~/.agents/skills ~/.claude/skills
 for directory in ~/.agents/skills ~/.claude/skills; do
+  rm -rf "$directory/dstack" "$directory/t3-project-workflow"
   cp -R skills/dstack "$directory/"
   cp -R skills/t3-project-workflow "$directory/"
 done

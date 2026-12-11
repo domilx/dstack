@@ -2,6 +2,8 @@
 
 ## Choosing a workflow
 
+The skills named below (Ponytail, tstack, Mstack, pstack, gstack, astack, Thermo-Nuclear) are separate, optional installations and one person's example routing. Without them, do the same job with your own tools; dstack itself needs none of them.
+
 Choose the matching workflow automatically from the task. Read its instructions before acting. Project rules, explicit user scope, and current tool permissions govern all actions. A skill does not grant permission to delegate, publish, merge, deploy, contact people, or change infrastructure.
 
 - **Coding and routine review:** Apply Ponytail to implementation. Use Ponytail Review for a normal change review. Check actual behavior, relevant callers, and important regressions before calling work done.

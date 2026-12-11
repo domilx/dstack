@@ -31,6 +31,8 @@ def main():
             branch TEXT NOT NULL, thread TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP)""")
         db.execute("BEGIN IMMEDIATE")
         if args.command == "reserve":
+            # Same issue must compare equal however its URL was typed.
+            args.issue = args.issue.strip().rstrip("/").lower()
             if db.execute("SELECT 1 FROM slots WHERE issue=?", (args.issue,)).fetchone():
                 raise SystemExit("Issue already reserved")
             if db.execute("SELECT COUNT(*) FROM slots").fetchone()[0] >= 2:
