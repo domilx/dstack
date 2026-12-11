@@ -35,8 +35,9 @@ def main():
             args.issue = args.issue.strip().rstrip("/").lower()
             if db.execute("SELECT 1 FROM slots WHERE issue=?", (args.issue,)).fetchone():
                 raise SystemExit("Issue already reserved")
-            if db.execute("SELECT COUNT(*) FROM slots").fetchone()[0] >= 2:
-                raise SystemExit("Both worker slots are occupied")
+            capacity = int(os.environ.get("DSTACK_SLOTS", "2"))
+            if db.execute("SELECT COUNT(*) FROM slots").fetchone()[0] >= capacity:
+                raise SystemExit(f"All {capacity} worker slots are occupied")
             token = uuid.uuid4().hex
             db.execute("INSERT INTO slots(reservation,project,issue,branch) VALUES(?,?,?,?)",
                        (token, args.project, args.issue, args.branch))

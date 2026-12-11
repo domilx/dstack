@@ -1,5 +1,6 @@
 import concurrent.futures
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -16,11 +17,18 @@ class WorkerReservations(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.db = Path(directory.name) / "slots.sqlite3"
 
-    def cli(self, *args):
+    def cli(self, *args, env=None):
         return subprocess.run(
             [sys.executable, str(SCRIPT), "--db", str(self.db), *args],
-            capture_output=True, text=True,
+            capture_output=True, text=True, env=env,
         )
+
+    def test_capacity_from_environment(self):
+        env = {**os.environ, "DSTACK_SLOTS": "3"}
+        issue = "https://github.com/example/demo/issues/%d"
+        for n in (1, 2, 3):
+            self.assertEqual(self.cli("reserve", "sample", issue % n, f"fix-{n}", env=env).returncode, 0)
+        self.assertNotEqual(self.cli("reserve", "sample", issue % 4, "fix-4", env=env).returncode, 0)
 
     def reserve(self, number):
         return self.cli("reserve", "sample", f"https://github.com/example/demo/issues/{number}", f"fix-{number}")
